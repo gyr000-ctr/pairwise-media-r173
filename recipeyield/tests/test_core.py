@@ -33,7 +33,7 @@ CASES = [
     ("batches_exact", lambda: (_y().batches('plank', 8), _y().batches('plank', 8))[1] == 2),
     ("batches_round_up", lambda: (_y().batches('plank', 9), _y().batches('plank', 9))[1] == 3),
     ("waste_value", lambda: (_y().waste('plank', 9), _y().waste('plank', 9))[1] == 3),
-    ("cost_scales", lambda: (_y().cost('plank', 8)['log'] >= _y().cost('plank', 4)['log'])[1]),
+    ("cost_scales", lambda: _y().cost('plank', 8)['log'] >= _y().cost('plank', 4)['log']),
     ("depth", lambda: (_y().depth('plank') == 1)),
     ("cycle", lambda: (_y().cost('plank', 1), _raises(lambda: recipeyield.RecipeYield({'a': {'b': 1}, 'b': {'a': 1}}, [], 0.5)))[1]),
     ("undeclared", lambda: (_y().cost('plank', 1), _raises(lambda: recipeyield.RecipeYield({'x': {'zz': 1}}, [], 0.5)))[1]),
